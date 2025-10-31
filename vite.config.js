@@ -4,7 +4,7 @@ export default defineConfig({
   server: {
     host: true, // Expose to network for mobile testing
     port: 3000,
-    open: '/index-game.html'
+    open: '/index.html'
   },
   build: {
     outDir: 'dist',
@@ -12,7 +12,7 @@ export default defineConfig({
     sourcemap: true,
     rollupOptions: {
       input: {
-        main: './index-game.html'
+        main: './index.html'
       },
       output: {
         manualChunks: {

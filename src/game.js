@@ -358,6 +358,12 @@ function initializeGame() {
             // Generate buildings on the blocks
             generateBuildingsOnBlocks(processedData);
             
+            // Hide loading message
+            const loadingDiv = document.getElementById('loading');
+            if (loadingDiv) {
+                loadingDiv.style.display = 'none';
+            }
+            
             // Initialize other systems
             initCharacterModel();
             
@@ -595,6 +601,12 @@ function initializeGame() {
                 return buildingGroup.visible;
             }
         };
+        
+        // Hide loading message
+        const loadingDiv = document.getElementById('loading');
+        if (loadingDiv) {
+            loadingDiv.style.display = 'none';
+        }
         
         // Initialize other systems
         initCharacterModel();
