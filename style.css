@@ -1,0 +1,278 @@
+/* Base styles */
+body {
+    margin: 0;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+}
+
+/* Dual View Layout */
+#container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* deck.gl canvas (background layer) */
+#deck-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#mainView {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2; /* Above deck.gl canvas */
+    transition: width 0.3s ease;
+}
+
+/* Make Three.js canvas transparent to see deck.gl underneath */
+#mainView canvas {
+    background: transparent !important;
+}
+
+#secondaryView {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0%;
+    height: 100%;
+    border-left: 2px solid #333;
+    display: none;
+    transition: width 0.3s ease;
+}
+
+#mainView.dual-view {
+    width: 70%;
+}
+
+#secondaryView.dual-view {
+    width: 30%;
+    display: block;
+}
+
+/* Culling Debug Panel */
+#cullingDebugPanel {
+    position: absolute;
+    top: 400px;
+    left: 10px;
+    width: 180px;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    z-index: 1000;
+    display: block;
+}
+
+#cullingDebugPanel.active {
+    display: block;
+}
+
+.culling-stats {
+    margin: 5px 0;
+}
+
+.highlight {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.warning {
+    color: #FF9800;
+}
+
+.error {
+    color: #F44336;
+}
+
+.control-group {
+    margin: 8px 0;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 11px;
+}
+
+.control-group input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+/* Performance Stats Panel */
+#performancePanel {
+    position: absolute;
+    top: 120px;
+    left: 10px;
+    width: 180px;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    font-family: monospace;
+    font-size: 11px;
+    z-index: 1000;
+    display: none;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+#performancePanel.active {
+    display: block;
+}
+
+.perf-stat {
+    margin: 3px 0;
+}
+
+.perf-good {
+    color: #4CAF50;
+}
+
+.perf-warning {
+    color: #FFC107;
+}
+
+.perf-bad {
+    color: #F44336;
+}
+
+/* Enhanced Info Panel - Made smaller */
+#info {
+    position: absolute;
+    top: 10px;
+    left: 400px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 8px;
+    font-family: Arial, sans-serif;
+    border-radius: 5px;
+    max-width: 800px;
+    z-index: 100;
+}
+
+#info h2 {
+    font-size: 16px;
+    margin: 0 0 5px 0;
+}
+
+#info p {
+    font-size: 11px;
+    line-height: 1.4;
+    margin: 5px 0;
+}
+
+#info #stats {
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+#loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    border-radius: 5px;
+    font-size: 18px;
+    z-index: 101;
+}
+
+#controls-info {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 10px;
+    font-family: Arial, sans-serif;
+    border-radius: 5px;
+    z-index: 100;
+}
+
+#character-info {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 10px;
+    font-family: Arial, sans-serif;
+    border-radius: 5px;
+    z-index: 100;
+}
+
+/* Debug Overlay */
+#debug-overlay {
+    display: none;
+    position: absolute;
+    bottom: 80px;
+    left: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 10px;
+    font-family: monospace;
+    border-radius: 5px;
+    z-index: 100;
+}
+
+/* Distance markers styling */
+.distance-label {
+    position: absolute;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    pointer-events: none;
+}
+
+/* Crosshair for third-person camera */
+#crosshair {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    border: 2px solid white;
+    border-radius: 50%;
+    z-index: 10000;
+    pointer-events: none;
+    background: transparent;
+    display: block;
+}
+
+#crosshair::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+}
+
+/* three-perf positioning */
+.three-perf {
+    position: fixed !important;
+    top: 10px !important;
+    left: 10px !important;
+    z-index: 9999 !important;
+}

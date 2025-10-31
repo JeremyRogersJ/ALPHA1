@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asunción, Paraguay 3D Buildings with Frustum Culling</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="container">
+        <!-- deck.gl canvas (background layer for tiles) -->
+        <canvas id="deck-canvas"></canvas>
+        <!-- Three.js canvas (foreground layer for game) -->
+        <div id="mainView"></div>
+        <div id="secondaryView" style="display: none;"></div>
+        
+        <!-- Crosshair for third-person camera -->
+        <div id="crosshair"></div>
+        
+        <!-- Enhanced Culling Debug Panel -->
+        <div id="cullingDebugPanel">
+            <h3 style="margin-top: 0;">Frustum Culling</h3>
+            
+            <!-- Real-time Statistics -->
+            <div class="culling-stats">Total Objects: <span id="totalObjects" class="highlight">0</span></div>
+            <div class="culling-stats">Frustum Culled: <span id="frustumCulled" class="warning">0</span></div>
+            <div class="culling-stats">Distance Culled: <span id="occlusionCulled" class="error">0</span></div>
+            <div class="culling-stats">Visible Objects: <span id="visibleObjects" class="highlight">0</span></div>
+            <div class="culling-stats">Active Occluders: <span id="activeOccluders">0</span></div>
+            
+            <hr style="margin: 10px 0; border: 1px solid #555;">
+            
+            <!-- Culling Controls -->
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="enableFrustumCulling" checked>
+                    Enable Frustum Culling
+                </label>
+            </div>
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="showFrustum" checked>
+                    Show Camera Frustum
+                </label>
+            </div>
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="showCameraModel" checked>
+                    Show Camera Model
+                </label>
+            </div>
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="overviewShowAll">
+                    Overview Shows All Buildings
+                </label>
+            </div>
+        </div>
+        
+        <!-- Performance Panel -->
+        <div id="performancePanel" style="display: none;">
+            <h3 style="margin-top: 0;">Performance</h3>
+            
+            <hr style="margin: 5px 0; border: 1px solid #555;">
+            <div class="perf-stat">Culling Savings: <span id="cullingSavings" class="perf-good">0%</span></div>
+        </div>
+        
+        <div id="info">
+            <h2>Asunción, Paraguay</h2>
+            <p>3D Building Visualization with Frustum Culling</p>
+            <p>WASD = Move  SPACE = Up  SHIFT = Down  N = 3D Buildings  M = StatsV = Player View 
+                 H = Camera Helpers  C = Debug Camera  P = Toggle Stats
+                 <strong>Roads:</strong> R = Culling | K = Markings | L = Sidewalks | J = Traffic
+                 <strong>Q = Aerial Camera  O = Toggle Culling  U = Debug Mode  B = Building Debug </strong></p>
+            <div id="stats">Loading buildings...</div>
+        </div>
+        
+        <div id="loading">Loading OSM building data...</div>
+
+        <!-- Debug Overlay -->
+        <div id="debug-overlay">
+            <h3>Movement Debug</h3>
+            <div id="debug-movement-keys"></div>
+            <div id="debug-character-state"></div>
+            <div id="debug-current-mode"></div>
+        </div>
+    </div>
+
+    <!-- Load required libraries from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stats.js/r16/Stats.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lil-gui@0.19.2/dist/lil-gui.umd.min.js"></script>
+    <script>
+        // Make lil.GUI available as window.GUI for compatibility
+        if (typeof lil !== 'undefined' && lil.GUI) {
+            window.GUI = lil.GUI;
+        }
+    </script>
+
+    <!-- Vite will inject the script here -->
+    <script type="module" src="./src/game.js"></script>
+</body>
+</html>
