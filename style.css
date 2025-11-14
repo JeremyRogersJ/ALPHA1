@@ -2,6 +2,7 @@
 body {
     margin: 0;
     overflow: hidden;
+    background: #000000; /* Black background to prevent white showing through */
 }
 
 canvas {
@@ -73,7 +74,7 @@ canvas {
     font-family: Arial, sans-serif;
     font-size: 12px;
     z-index: 1000;
-    display: block;
+    display: none; /* Hidden by default */
 }
 
 #cullingDebugPanel.active {
@@ -109,44 +110,6 @@ canvas {
 
 .control-group input[type="checkbox"] {
     margin-right: 5px;
-}
-
-/* Performance Stats Panel */
-#performancePanel {
-    position: absolute;
-    top: 120px;
-    left: 10px;
-    width: 180px;
-    background: rgba(0,0,0,0.8);
-    color: white;
-    padding: 15px;
-    border-radius: 5px;
-    font-family: monospace;
-    font-size: 11px;
-    z-index: 1000;
-    display: none;
-    max-height: 400px;
-    overflow-y: auto;
-}
-
-#performancePanel.active {
-    display: block;
-}
-
-.perf-stat {
-    margin: 3px 0;
-}
-
-.perf-good {
-    color: #4CAF50;
-}
-
-.perf-warning {
-    color: #FFC107;
-}
-
-.perf-bad {
-    color: #F44336;
 }
 
 /* Enhanced Info Panel - Made smaller */
@@ -275,4 +238,40 @@ canvas {
     top: 10px !important;
     left: 10px !important;
     z-index: 9999 !important;
+}
+
+/* Menu button */
+#menu-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #00ffff;
+    border-radius: 8px;
+    padding: 12px 24px;
+    color: #00ffff;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 9998;
+    transition: all 0.3s ease;
+    display: none;
+    backdrop-filter: blur(5px);
+    letter-spacing: 1px;
+}
+
+#menu-button:hover {
+    background: rgba(0, 255, 255, 0.2);
+    border-color: #00ffff;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+    transform: scale(1.05);
+}
+
+#menu-button:active {
+    transform: scale(0.95);
+}
+
+#menu-button.visible {
+    display: block;
 }

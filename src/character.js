@@ -21,7 +21,13 @@ function initCharacter(scene, camera, controls, orbitControls) {
             fadeDuration: 0.5,
             runVelocity: 5,
             walkVelocity: 1.8,
-            rotateSpeed: 0.05
+            rotateSpeed: 0.05,
+            // Jump properties
+            velocity: new THREE.Vector3(0, 0, 0),
+            isJumping: false,
+            jumpForce: 8,
+            gravity: -25,
+            groundLevel: 0
         },
         
         // Settings
@@ -289,18 +295,39 @@ function initCharacter(scene, camera, controls, orbitControls) {
                     // Update position
                     position.add(ease);
                 }
-                
+
+                // Apply gravity and jump physics
+                if (this.controls.isJumping) {
+                    // Apply gravity
+                    this.controls.velocity.y += this.controls.gravity * delta;
+
+                    // Update position based on velocity
+                    position.y += this.controls.velocity.y * delta;
+
+                    // Check if landed on ground
+                    if (position.y <= this.controls.groundLevel) {
+                        position.y = this.controls.groundLevel;
+                        this.controls.velocity.y = 0;
+                        this.controls.isJumping = false;
+                    }
+                } else {
+                    // Keep character on ground if not jumping
+                    if (position.y > this.controls.groundLevel) {
+                        position.y = this.controls.groundLevel;
+                    }
+                }
+
                 // Update group positions
                 this.group.position.copy(position);
                 this.group.quaternion.rotateTowards(rotate, this.controls.rotateSpeed);
                 this.followGroup.position.copy(position);
-                
+
                 // Update orbit controls target to follow character
                 if (orbitControls) {
                     orbitControls.target.copy(position).add(new THREE.Vector3(0, 1, 0));
                 }
             }
-            
+
             // Update animation mixer
             if (this.mixer) this.mixer.update(delta);
             
@@ -437,6 +464,15 @@ onKeyUp: function(event) {
         toggleSkeleton: function() {
             this.settings.showSkeleton = !this.settings.showSkeleton;
             if (this.skeleton) this.skeleton.visible = this.settings.showSkeleton;
+        },
+
+        // Jump function
+        jump: function() {
+            if (!this.controls.isJumping) {
+                this.controls.velocity.y = this.controls.jumpForce;
+                this.controls.isJumping = true;
+                console.log('🦘 Character jumping!');
+            }
         }
     };
     

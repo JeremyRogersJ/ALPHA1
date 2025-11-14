@@ -113,7 +113,8 @@
             // Set up frustum visualization
             setupFrustumVisualization: function() {
                 this.frustumHelper = new THREE.CameraHelper(this.mainCamera);
-                this.frustumHelper.visible = this.cullingSettings.showFrustum;
+                // Start with helper invisible until game actually starts
+                this.frustumHelper.visible = false;
                 this.frustumHelper.layers.set(ALWAYS_VISIBLE_LAYER);
                 scene.add(this.frustumHelper);
             },
@@ -331,10 +332,15 @@
 
             // Register road system
             registerRoads: function(roadSystem) {
+                if (!roadSystem) {
+                    console.warn("No road system to register");
+                    return;
+                }
+                
                 this.roadSystem = roadSystem;
 
                 // Set road meshes to appropriate layers
-                if (roadSystem.roadMeshes) {
+                if (roadSystem && roadSystem.roadMeshes) {
                     roadSystem.roadMeshes.forEach((mesh) => {
                         if (mesh && mesh.layers) {
                             mesh.layers.set(MAIN_CAMERA_LAYER);
@@ -474,6 +480,19 @@
             
             // Update method called every frame
             update: function(delta) {
+                // Ensure performanceStats exists
+                if (!this.performanceStats) {
+                    this.performanceStats = {
+                        fps: 0,
+                        drawCalls: 0,
+                        triangles: 0,
+                        geometries: 0,
+                        textures: 0,
+                        lastTime: performance.now(),
+                        frames: 0
+                    };
+                }
+                
                 this.performanceStats.frames++;
                 
                 // Update frustum helper

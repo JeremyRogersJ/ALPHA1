@@ -16,7 +16,7 @@ function createPlayerCameraView(scene, mainCamera, renderer) {
         
         // State
         isEnabled: true,
-        showHelpers: true,
+        showHelpers: false, // Start with helpers hidden until game starts
         
         // Initialize the system
         init: function() {

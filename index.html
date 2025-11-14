@@ -13,7 +13,10 @@
         <!-- Three.js canvas (foreground layer for game) -->
         <div id="mainView"></div>
         <div id="secondaryView" style="display: none;"></div>
-        
+
+        <!-- Menu button -->
+        <button id="menu-button">◄ MENU</button>
+
         <!-- Crosshair for third-person camera -->
         <div id="crosshair"></div>
         
@@ -57,25 +60,17 @@
             </div>
         </div>
         
-        <!-- Performance Panel -->
-        <div id="performancePanel" style="display: none;">
-            <h3 style="margin-top: 0;">Performance</h3>
-            
-            <hr style="margin: 5px 0; border: 1px solid #555;">
-            <div class="perf-stat">Culling Savings: <span id="cullingSavings" class="perf-good">0%</span></div>
-        </div>
-        
         <div id="info">
             <h2>Asunción, Paraguay</h2>
             <p>3D Building Visualization with Frustum Culling</p>
-            <p>WASD = Move  SPACE = Up  SHIFT = Down  N = 3D Buildings  M = StatsV = Player View 
-                 H = Camera Helpers  C = Debug Camera  P = Toggle Stats
+            <p>WASD = Move  SPACE = Up  SHIFT = Down  N = 3D Buildings  M = Stats V = Player View
+                 <strong>H = Performance Panels</strong>  C = Debug Camera  P = Toggle Stats
                  <strong>Roads:</strong> R = Culling | K = Markings | L = Sidewalks | J = Traffic
                  <strong>Q = Aerial Camera  O = Toggle Culling  U = Debug Mode  B = Building Debug </strong></p>
             <div id="stats">Loading buildings...</div>
         </div>
         
-        <div id="loading">Loading OSM building data...</div>
+        <!--<div id="loading">Loading OSM building data...</div> -->
 
         <!-- Debug Overlay -->
         <div id="debug-overlay">
