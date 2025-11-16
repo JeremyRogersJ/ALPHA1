@@ -1466,8 +1466,18 @@ function createTitleScreen(scene, camera, renderer) {
                 }
 
                 // Initialize navigation
-                window.navigationSystem = createNavigationSystem(window.scene, window.camera, window.character);
-                window.navigationSystem.toggle(); // Show navigation UI
+                if (typeof createNavigationSystem === 'function') {
+                    window.navigationSystem = createNavigationSystem(window.scene, window.camera, window.character);
+                    console.log("🗺️ Navigation system initialized:", window.navigationSystem);
+                    console.log("🗺️ Navigation active:", window.navigationSystem.isActive);
+                    // Make sure it's visible
+                    if (!window.navigationSystem.isActive) {
+                        window.navigationSystem.toggle();
+                    }
+                    console.log("🗺️ Navigation system should now be visible");
+                } else {
+                    console.error("❌ createNavigationSystem function not found!");
+                }
 
                 // Initialize enhanced frustum culling system
                 if (typeof initEnhancedFrustumCulling === 'function') {
@@ -1883,8 +1893,18 @@ function createTitleScreen(scene, camera, renderer) {
                     }
 
                     // Initialize navigation
-                    window.navigationSystem = createNavigationSystem(window.scene, window.camera, window.character);
-                    window.navigationSystem.toggle(); // Show navigation UI
+                    if (typeof createNavigationSystem === 'function') {
+                        window.navigationSystem = createNavigationSystem(window.scene, window.camera, window.character);
+                        console.log("🗺️ Navigation system initialized:", window.navigationSystem);
+                        console.log("🗺️ Navigation active:", window.navigationSystem.isActive);
+                        // Make sure it's visible
+                        if (!window.navigationSystem.isActive) {
+                            window.navigationSystem.toggle();
+                        }
+                        console.log("🗺️ Navigation system should now be visible");
+                    } else {
+                        console.error("❌ createNavigationSystem function not found!");
+                    }
 
                     // Initialize enhanced frustum culling system
                     if (typeof initEnhancedFrustumCulling === 'function') {
