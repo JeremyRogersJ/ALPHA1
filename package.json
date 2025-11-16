@@ -24,7 +24,7 @@
     "@luma.gl/gltf": "^9.2.2",
     "@math.gl/core": "^4.1.0",
     "@math.gl/web-mercator": "^4.1.0",
-    "martinez-polygon-clipping": "^2.2.4",
+    "martinez-polygon-clipping": "^0.7.4",
     "@turf/buffer": "^6.5.0",
     "@turf/helpers": "^6.5.0"
   },
